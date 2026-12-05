@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+checkout=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+# shellcheck source=tests/container/stock
+source "${checkout}/tests/container/stock"
+stock_begin "${checkout}"
+stock_readonly "$1" /usr/local/bin/python tests/container/check-site.py "$2"
+stock_finish
