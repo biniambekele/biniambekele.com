@@ -4,5 +4,14 @@ checkout=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
 # shellcheck source=tests/container/stock
 source "${checkout}/tests/container/stock"
 stock_begin "${checkout}"
-stock_readonly "$1" /usr/local/bin/python tests/container/check-site.py "$2"
+wheels=${scratch}/wheels
+STOCK_OUTPUT_DIR="${wheels}" STOCK_NETWORK=bridge stock_run_image "$1" -- python -m pip download \
+    --disable-pip-version-check --only-binary=:all: --no-deps --dest /outputs 'ruff==0.17.6'
+# shellcheck disable=SC2016
+STOCK_OUTPUT_DIR="${wheels}" stock_readonly "$1" /bin/sh -ec '
+    python -m venv /scratch/venv
+    /scratch/venv/bin/python -m pip install --no-index --no-deps /outputs/*.whl
+    /scratch/venv/bin/ruff check --no-cache .
+    /scratch/venv/bin/python tests/container/check-site.py "$1"
+' sh "$2"
 stock_finish

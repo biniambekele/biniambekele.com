@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Check the static site entry point and its local assets."""
 
 import re
@@ -28,9 +29,12 @@ class PageAssets(HTMLParser):
         for name in ("src", "poster"):
             if attributes.get(name):
                 self.urls.append(attributes[name])
-        if tag == "link" and ASSET_LINKS.intersection(attributes.get("rel", "").lower().split()):
-            if attributes.get("href"):
-                self.urls.append(attributes["href"])
+        if (
+            tag == "link"
+            and attributes.get("href")
+            and ASSET_LINKS.intersection(attributes.get("rel", "").lower().split())
+        ):
+            self.urls.append(attributes["href"])
         if "style" in attributes:
             self.urls.extend(css_assets(attributes["style"]))
 
