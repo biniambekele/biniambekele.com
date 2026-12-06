@@ -1,5 +1,7 @@
 # biniambekele.com
 
+[![Test](https://github.com/biniambekele/biniambekele.com/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/biniambekele/biniambekele.com/actions/workflows/test.yml)
+
 [biniambekele.com website](https://biniambekele.com)
 
 ## Getting Started
