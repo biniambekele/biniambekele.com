@@ -4,10 +4,14 @@
 
 ## Getting Started
 
-1. Install `node>=10.0.0` and `npm>=6.0.0`
-1. Run `npm install` to install project dependencies
+1. Install the Node.js version specified in `.nvmrc`.
+1. Run `npm ci` to install the locked dependencies.
 1. Run `npm run server`, which serves `public/`
 1. Navigate to `http://localhost:8080` in a web browser
+
+## Verification
+
+Run `make check` with Docker available to lint the site checker and verify the site's local assets in `public/`.
 
 ## Production
 
