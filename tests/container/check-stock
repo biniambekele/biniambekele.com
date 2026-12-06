@@ -18,4 +18,10 @@ STOCK_OUTPUT_DIR="${wheels}" stock_readonly "$1" /bin/sh -ec '
     /scratch/venv/bin/ruff format --check --no-cache .
     /scratch/venv/bin/python tests/container/check-site.py "$1"
 ' sh "$2"
+STOCK_NETWORK=bridge stock_run node:24.23.0 -- sh -ec '
+    npm ci --prefix tests/container --ignore-scripts --no-audit --no-fund --maxsockets=1 >&2
+    exec tests/container/node_modules/.bin/markdownlint-cli2
+'
+stock_readonly koalaman/shellcheck:v0.11.0 /bin/shellcheck -x -P SCRIPTDIR \
+    tests/container/stock tests/container/check-stock
 stock_finish
