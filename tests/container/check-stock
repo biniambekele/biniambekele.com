@@ -15,6 +15,7 @@ STOCK_OUTPUT_DIR="${wheels}" stock_readonly "$1" /bin/sh -ec '
     /scratch/venv/bin/python -m pip install --no-index --no-deps --find-links /outputs \
         -r tests/container/requirements.txt
     /scratch/venv/bin/ruff check --no-cache .
+    /scratch/venv/bin/ruff format --check --no-cache .
     /scratch/venv/bin/python tests/container/check-site.py "$1"
 ' sh "$2"
 stock_finish
