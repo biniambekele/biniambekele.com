@@ -13,7 +13,7 @@
 
 ## Verification
 
-Run `make check` with Docker available to lint the site checker and verify the site's local assets in `public/`.
+Run `make check` with Docker available to lint the site checker, check formatting with Prettier and verify the site's local assets in `public/`.
 
 ## Production
 

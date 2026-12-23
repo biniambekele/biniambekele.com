@@ -20,6 +20,7 @@ STOCK_OUTPUT_DIR="${wheels}" stock_readonly "$1" /bin/sh -ec '
 ' sh "$2"
 STOCK_NETWORK=bridge stock_run node:24.24.0 -- sh -ec '
     npm ci --prefix tests/container --ignore-scripts --no-audit --no-fund --maxsockets=1 >&2
+    tests/container/node_modules/.bin/prettier --check .
     exec tests/container/node_modules/.bin/markdownlint-cli2
 '
 stock_readonly koalaman/shellcheck:v0.12.0 /bin/shellcheck -x -P SCRIPTDIR \
