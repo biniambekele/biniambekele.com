@@ -44,13 +44,13 @@ i {
 
 @media screen and (min-width: 600px) {
   b {
-    content: '-!-  ';
+    content: "-!-  ";
     display: inline-block;
     width: 2.25rem;
   }
 
   b::before {
-    content: '-!-  ';
+    content: "-!-  ";
     display: inline-block;
     font-weight: normal;
     width: 3rem;
