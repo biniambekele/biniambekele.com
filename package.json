@@ -19,7 +19,8 @@
     "serve": "^14.2.8"
   },
   "scripts": {
-    "format": "prettier --write \"public/css/**/*.{css,js,json,jsx,md}\" \"*.{css,js,json,jsx,md}\"",
+    "format": "prettier --write .",
+    "lint": "prettier --check .",
     "server": "serve -l tcp://localhost:8080 public",
     "prepare": "husky"
   }
