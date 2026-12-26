@@ -44,4 +44,4 @@ jobs:
           version: v29.10.2
 
       - name: Check site
-        run: ./tests/container/check-stock python:3.12 public
+        run: make check
